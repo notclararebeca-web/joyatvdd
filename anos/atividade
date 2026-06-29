@@ -1,0 +1,27 @@
+# Programa: Cálculo de Idade - Introdução à Programação
+ANO_ATUAL = 2022
+ANO_MINIMO = 1922
+ANO_MAXIMO = 2021
+
+# Recebe o nome completo
+nome_completo = input("Digite seu nome completo: ").strip()
+
+# Validação do ano de nascimento
+while True:
+    entrada = input("Digite seu ano de nascimento: ").strip()
+    try:
+        ano_nascimento = int(entrada)
+        if ANO_MINIMO <= ano_nascimento <= ANO_MAXIMO:
+            break  # sai do laço se o valor for válido
+        else:
+            print(f"Erro: o ano deve estar entre {ANO_MINIMO} e {ANO_MAXIMO}. Tente novamente.")
+    except ValueError:
+        print("Erro: digite apenas números inteiros. Tente novamente.")
+
+# Cálculo da idade
+idade = ANO_ATUAL - ano_nascimento
+
+# Exibição do resultado
+print("\n--- Resultado ---")
+print(f"Nome: {nome_completo}")
+print(f"No ano de {ANO_ATUAL}, você completou/completará {idade} anos.")
